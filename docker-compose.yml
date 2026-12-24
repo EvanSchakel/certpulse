@@ -15,6 +15,13 @@ services:
       timeout: 3s
       retries: 10
 
+  mock-targets:
+    build: ./mock-targets
+    ports:
+      - "8443:8443"
+      - "8444:8444"
+      - "8445:8445"
+
   api:
     build: ./backend
     environment:
@@ -25,6 +32,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      mock-targets:
+        condition: service_started
 
 volumes:
   pgdata:
