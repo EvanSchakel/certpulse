@@ -2,10 +2,12 @@ from fastapi import Depends, FastAPI, HTTPException
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db import get_db
+from app.routers.incidents import router as incidents_router
 from app.routers.services import router as services_router
 
 app = FastAPI(title="CertPulse API", version="0.1.0")
 app.include_router(services_router)
+app.include_router(incidents_router)
 
 
 @app.get("/api/v1/health")
